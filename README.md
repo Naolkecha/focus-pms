@@ -1,4 +1,4 @@
-# Focus PMS - Staff Portal
+# Focus PMS
 
 A dedicated Ministry Partner Development (MPD) tracking system for staff members.
 
