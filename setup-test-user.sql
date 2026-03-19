@@ -1,0 +1,29 @@
+-- Create a test staff user for the Focus PMS Staff Portal
+-- Password: staff123 (hashed with bcrypt)
+
+USE focus_pms;
+
+-- Insert test staff user
+INSERT INTO users (id, email, password, first_name, last_name, role, is_active, created_at, updated_at)
+VALUES (
+  UUID(),
+  'staff@focus.org',
+  '$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYfZRGvKe3u',
+  'John',
+  'Doe',
+  'staff',
+  true,
+  NOW(),
+  NOW()
+)
+ON DUPLICATE KEY UPDATE email = email;
+
+-- Verify the user was created
+SELECT id, email, first_name, last_name, role, is_active 
+FROM users 
+WHERE email = 'staff@focus.org';
+
+-- Note: Password is 'staff123'
+-- You can log in with:
+-- Email: staff@focus.org
+-- Password: staff123
